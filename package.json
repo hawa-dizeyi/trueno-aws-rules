@@ -1,0 +1,50 @@
+{
+  "name": "trueno-aws-rules",
+  "version": "0.1.0",
+  "description": "Pure, dependency-free catalog of AWS cost, security & governance rules. Feed it discovered resources, get findings back.",
+  "keywords": [
+    "aws",
+    "cloud",
+    "security",
+    "finops",
+    "cost-optimization",
+    "governance",
+    "compliance",
+    "rules",
+    "cspm"
+  ],
+  "license": "MIT",
+  "author": "Gigant Technology",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
